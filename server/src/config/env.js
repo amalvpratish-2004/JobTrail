@@ -11,6 +11,10 @@ if (missing.length > 0) {
   throw new Error(`Missing required environment variable(s): ${missing.join(', ')}`);
 }
 
+if (process.env.JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET must be at least 32 characters long');
+}
+
 const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   PORT: Number(process.env.PORT) || 5000,

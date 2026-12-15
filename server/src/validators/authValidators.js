@@ -8,6 +8,8 @@ const emailSchema = z
   .max(254, 'Email is too long')
   .email('Enter a valid email address');
 
+const isPasswordWithinBcryptLimit = (password) => Buffer.byteLength(password, 'utf8') <= 72;
+
 const registerSchema = z.object({
   name: z
     .string({ required_error: 'Name is required', invalid_type_error: 'Name must be text' })
@@ -18,16 +20,23 @@ const registerSchema = z.object({
   password: z
     .string({ required_error: 'Password is required', invalid_type_error: 'Password must be text' })
     .min(8, 'Password must be at least 8 characters')
-    .max(72, 'Password must be at most 72 characters')
     .regex(/[A-Za-z]/, 'Password must contain at least one letter')
-    .regex(/\d/, 'Password must contain at least one number'),
+    .regex(/\d/, 'Password must contain at least one number')
+    .refine(
+      isPasswordWithinBcryptLimit,
+      'Password must be no more than 72 bytes when encoded as UTF-8',
+    ),
 });
 
 const loginSchema = z.object({
   email: emailSchema,
   password: z
     .string({ required_error: 'Password is required', invalid_type_error: 'Password must be text' })
-    .min(1, 'Password is required'),
+    .min(1, 'Password is required')
+    .refine(
+      isPasswordWithinBcryptLimit,
+      'Password must be no more than 72 bytes when encoded as UTF-8',
+    ),
 });
 
 module.exports = { registerSchema, loginSchema };
