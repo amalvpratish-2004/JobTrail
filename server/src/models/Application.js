@@ -6,7 +6,6 @@ const applicationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
-      index: true,
     },
     company: {
       type: String,
@@ -64,5 +63,6 @@ const applicationSchema = new mongoose.Schema(
 );
 
 applicationSchema.index({ user: 1, status: 1, appliedDate: -1 });
+applicationSchema.index({ user: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Application', applicationSchema);
