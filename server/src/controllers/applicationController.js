@@ -1,6 +1,9 @@
+const mongoose = require('mongoose');
 const Application = require('../models/Application');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
+
+const applicationStatuses = ['wishlist', 'applied', 'interview', 'offer', 'rejected'];
 
 const sortOptions = {
   createdAt_desc: { createdAt: -1 },
@@ -49,6 +52,69 @@ const listApplications = asyncHandler(async (req, res) => {
       limit,
       total,
       totalPages: Math.ceil(total / limit),
+    },
+  });
+});
+
+const getStats = asyncHandler(async (req, res) => {
+  const now = new Date();
+  const daysSinceMonday = (now.getUTCDay() + 6) % 7;
+  const mondayUtc = new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate() - daysSinceMonday,
+    ),
+  );
+  const userId = new mongoose.Types.ObjectId(req.user.id);
+
+  const [stats] = await Application.aggregate([
+    { $match: { user: userId } },
+    {
+      $facet: {
+        total: [{ $count: 'count' }],
+        byStatus: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
+        appliedThisWeek: [
+          { $match: { appliedDate: { $gte: mondayUtc } } },
+          { $count: 'count' },
+        ],
+        overdueFollowUps: [
+          {
+            $match: {
+              followUpDate: { $lt: now },
+              status: { $in: ['applied', 'interview'] },
+            },
+          },
+          { $count: 'count' },
+        ],
+      },
+    },
+  ]);
+
+  const byStatus = Object.fromEntries(applicationStatuses.map((status) => [status, 0]));
+  for (const entry of stats.byStatus) {
+    if (Object.hasOwn(byStatus, entry._id)) byStatus[entry._id] = entry.count;
+  }
+
+  const responseDenominator =
+    byStatus.applied + byStatus.interview + byStatus.offer + byStatus.rejected;
+  const responseRate =
+    responseDenominator === 0
+      ? 0
+      : Math.round(
+          ((byStatus.interview + byStatus.offer + byStatus.rejected) /
+            responseDenominator) *
+            1000,
+        ) / 10;
+
+  res.status(200).json({
+    success: true,
+    data: {
+      total: stats.total[0]?.count || 0,
+      byStatus,
+      responseRate,
+      appliedThisWeek: stats.appliedThisWeek[0]?.count || 0,
+      overdueFollowUps: stats.overdueFollowUps[0]?.count || 0,
     },
   });
 });
@@ -105,6 +171,7 @@ const deleteApplication = asyncHandler(async (req, res) => {
 module.exports = {
   createApplication,
   listApplications,
+  getStats,
   getApplication,
   updateApplication,
   changeApplicationStatus,

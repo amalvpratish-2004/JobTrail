@@ -2,6 +2,7 @@ const express = require('express');
 const {
   createApplication,
   listApplications,
+  getStats,
   getApplication,
   updateApplication,
   changeApplicationStatus,
@@ -23,6 +24,7 @@ router.use(authenticate);
 
 router.post('/', validate(createApplicationSchema), createApplication);
 router.get('/', validate(listApplicationsQuerySchema, 'query'), listApplications);
+router.get('/stats', getStats);
 router.get('/:id', validate(applicationIdParamsSchema, 'params'), getApplication);
 router.put(
   '/:id',
