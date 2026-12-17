@@ -37,42 +37,51 @@ export default function ApplicationCard({ application, onEdit, onDelete, onStatu
   }
 
   return (
-    <article className="application-card">
-      <div className="application-card-header">
-        <div>
-          <h2>{application.role}</h2>
-          <p className="muted">{application.company}</p>
-        </div>
-        <StatusBadge status={application.status} />
+    <article className="application-row" role="row">
+      <div className="application-company-cell" role="cell" data-label="Company and role">
+        <h2>{application.company}</h2>
+        <p className="application-role">{application.role}</p>
+        {(application.location || application.jobUrl || application.notes) && (
+          <div className="application-extra">
+            {application.location && <span>{application.location}</span>}
+            {application.jobUrl && (
+              <a href={application.jobUrl} target="_blank" rel="noreferrer">View posting</a>
+            )}
+            {application.notes && <p className="application-notes">{application.notes}</p>}
+          </div>
+        )}
       </div>
-      {overdue && <StatusBadge status="overdue">Overdue</StatusBadge>}
-      <dl className="application-details">
-        {application.location && <><dt>Location</dt><dd>{application.location}</dd></>}
-        {application.jobUrl && (
-          <><dt>Job link</dt><dd><a href={application.jobUrl} target="_blank" rel="noreferrer">View posting</a></dd></>
-        )}
-        {application.salary != null && (
-          <><dt>Salary</dt><dd>{salaryFormatter.format(application.salary)}</dd></>
-        )}
-        {formatDate(application.appliedDate) && <><dt>Applied</dt><dd>{formatDate(application.appliedDate)}</dd></>}
-        {formatDate(application.followUpDate) && <><dt>Follow up</dt><dd>{formatDate(application.followUpDate)}</dd></>}
-      </dl>
-      {application.notes && <p className="application-notes">{application.notes}</p>}
-      <div className="application-card-actions">
-        <label className="status-select">
-          <span className="sr-only">Change status</span>
+      <div className="application-status-cell" role="cell" data-label="Status">
+        <label className={`status-select status-${application.status}`}>
+          <span className="sr-only">Change status for {application.company} — {application.role}</span>
           <select value={application.status} disabled={savingStatus} onChange={changeStatus}>
             {['wishlist', 'applied', 'interview', 'offer', 'rejected'].map((status) => (
               <option key={status} value={status}>{status[0].toUpperCase() + status.slice(1)}</option>
             ))}
           </select>
         </label>
-        <button className="button button-secondary" type="button" onClick={() => onEdit(application)}>
-          Edit
-        </button>
-        <button className="button button-danger" type="button" onClick={() => onDelete(application)}>
-          Delete
-        </button>
+      </div>
+      <div className="application-applied-cell" role="cell" data-label="Applied">
+        {formatDate(application.appliedDate) || <span className="muted">—</span>}
+      </div>
+      <div className="application-followup-cell" role="cell" data-label="Follow-up">
+        {formatDate(application.followUpDate) || <span className="muted">—</span>}
+        {overdue && <StatusBadge status="overdue" className="overdue-badge">Overdue</StatusBadge>}
+      </div>
+      <div className="application-salary-cell" role="cell" data-label="Salary">
+        {application.salary != null
+          ? salaryFormatter.format(application.salary)
+          : <span className="muted">—</span>}
+      </div>
+      <div className="application-actions-cell" role="cell" data-label="Actions">
+        <div className="application-row-actions">
+          <button className="table-action-button" type="button" onClick={() => onEdit(application)}>
+            Edit
+          </button>
+          <button className="table-action-button table-action-danger" type="button" onClick={() => onDelete(application)}>
+            Delete
+          </button>
+        </div>
       </div>
     </article>
   );

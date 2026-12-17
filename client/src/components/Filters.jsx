@@ -22,7 +22,7 @@ export default function Filters({ status, search, sort, onChange }) {
   return (
     <section className="filters" aria-label="Filter applications">
       <label className="filter-field">
-        <span>Search</span>
+        <span className="sr-only">Search</span>
         <input
           type="search"
           value={searchText}
@@ -31,7 +31,7 @@ export default function Filters({ status, search, sort, onChange }) {
         />
       </label>
       <label className="filter-field">
-        <span>Status</span>
+        <span className="sr-only">Status</span>
         <select value={status} onChange={(event) => onChange({ status: event.target.value })}>
           <option value="">All statuses</option>
           {statuses.map((value) => (
@@ -42,7 +42,7 @@ export default function Filters({ status, search, sort, onChange }) {
         </select>
       </label>
       <label className="filter-field">
-        <span>Sort by</span>
+        <span className="sr-only">Sort by</span>
         <select value={sort} onChange={(event) => onChange({ sort: event.target.value })}>
           {sorts.map(([value, label]) => (
             <option key={value} value={value}>{label}</option>

@@ -2,7 +2,7 @@ import Modal from './Modal';
 
 export default function ConfirmModal({
   open,
-  title = 'Delete application?',
+  title = 'Delete application',
   message = 'This action cannot be undone.',
   confirming = false,
   onCancel,
@@ -16,7 +16,7 @@ export default function ConfirmModal({
           Cancel
         </button>
         <button className="button button-danger" type="button" disabled={confirming} onClick={onConfirm}>
-          {confirming ? 'Deleting…' : 'Delete'}
+          {confirming ? 'Deleting…' : 'Delete application'}
         </button>
       </div>
     </Modal>

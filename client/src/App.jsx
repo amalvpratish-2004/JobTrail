@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -10,10 +10,13 @@ import NotFound from './pages/NotFound';
 import Register from './pages/Register';
 
 function RoutedApp() {
+  const { pathname } = useLocation();
+  const isAuthRoute = pathname === '/login' || pathname === '/register';
+
   return (
-    <div className="page-shell">
-      <Navbar />
-      <main className="main-content">
+    <div className={`page-shell${isAuthRoute ? ' auth-page-shell' : ''}`}>
+      {!isAuthRoute && <Navbar />}
+      <main className={isAuthRoute ? 'auth-route-content' : 'main-content'}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

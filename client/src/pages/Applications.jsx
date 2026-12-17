@@ -89,10 +89,17 @@ export default function Applications() {
     <section className="applications-page">
       <div className="applications-heading">
         <div>
-          <p className="eyebrow">YOUR JOB SEARCH</p>
           <h1>Applications</h1>
-          <p className="muted">Keep every opportunity and follow-up in view.</p>
         </div>
+      </div>
+
+      <div className="application-toolbar">
+        <Filters
+          status={filters.status}
+          search={filters.search}
+          sort={filters.sort}
+          onChange={changeFilters}
+        />
         <button
           className="button"
           type="button"
@@ -101,16 +108,9 @@ export default function Applications() {
             setFormOpen(true);
           }}
         >
-          + Add application
+          Add application
         </button>
       </div>
-
-      <Filters
-        status={filters.status}
-        search={filters.search}
-        sort={filters.sort}
-        onChange={changeFilters}
-      />
 
       {loading ? (
         <Loader />
@@ -133,21 +133,29 @@ export default function Applications() {
                   setFormOpen(true);
                 }}
               >
-                Add your first application
+                Add application
               </button>
             ) : null
           }
         >
           {filters.search || filters.status
             ? 'Try changing your search or filters.'
-            : 'Add an application to start organizing your job search.'}
+            : "Add the first role you've applied to or want to track."}
         </EmptyState>
       ) : (
         <>
           <div className="result-summary">
             {result.pagination.total} {result.pagination.total === 1 ? 'application' : 'applications'}
           </div>
-          <div className="application-list">
+          <div className="application-table" role="table" aria-label="Your applications">
+            <div className="application-table-header" role="row">
+              <div role="columnheader">Company and role</div>
+              <div role="columnheader">Status</div>
+              <div role="columnheader">Applied</div>
+              <div role="columnheader">Follow-up</div>
+              <div role="columnheader">Salary</div>
+              <div role="columnheader">Actions</div>
+            </div>
             {result.data.map((application) => (
               <ApplicationCard
                 key={application._id}

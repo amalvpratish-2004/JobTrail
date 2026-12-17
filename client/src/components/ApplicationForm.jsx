@@ -130,6 +130,11 @@ export default function ApplicationForm({ application, onSaved, onCancel }) {
 
   return (
     <form className="form application-form" onSubmit={handleSubmit} noValidate>
+      {Object.values(errors).some(Boolean) && (
+        <div className="form-error" role="alert">
+          Please review the highlighted fields.
+        </div>
+      )}
       {textField('company', 'Company')}
       {textField('role', 'Role')}
       <div className="field">
