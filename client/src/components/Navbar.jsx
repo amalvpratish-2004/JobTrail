@@ -9,6 +9,10 @@ export default function Navbar() {
       <Link className="brand" to="/">JobTrail</Link>
       {user && (
         <div className="nav-user">
+          <nav className="nav-links" aria-label="Main navigation">
+            <Link to="/">Dashboard</Link>
+            <Link to="/applications">Applications</Link>
+          </nav>
           <span>{user.name}</span>
           <button className="button button-secondary" type="button" onClick={logout}>
             Log out
