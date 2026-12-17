@@ -3,7 +3,7 @@
 A job application tracker built with the MERN stack. Log every application, move it through a hiring pipeline, and see at a glance where your search stands.
 
 - **Repository:** https://github.com/amalvpratish-2004/JobTrail
-- **Demo video:** TODO_ADD_LINK
+- **Demo video:** https://youtu.be/-14mqygRSeg
 - **Demo account** (created by the seed script, for reviewers only): `demo@jobtrail.dev` / `Passw0rd123`
 
 ## Contents
@@ -194,13 +194,12 @@ npm run build --prefix client   # production build of the client
 
 | | |
 |---|---|
-| Log in | ![Login](docs/screenshots/login.png) |
-| Dashboard | ![Dashboard](docs/screenshots/dashboard.png) |
-| Applications | ![Applications](docs/screenshots/applications.png) |
-| Add or edit | ![Form](docs/screenshots/add-form.png) |
-| Mobile | ![Mobile](docs/screenshots/mobile.png) |
+| Log in | ![Login](docs\screenshots\code0\client-design\login.png) |
+| Dashboard | ![Dashboard](docs\screenshots\code0\client-design\dashboard.png) |
+| Applications | ![Applications](docs\screenshots\code0\client-design\applications.png) |
+| Add or edit | ![Form](docs\screenshots\code0\client-design\add-application.png) |
 
-Demo video: TODO_ADD_LINK
+Demo video: https://youtu.be/-14mqygRSeg
 
 ## AI development experience
 
