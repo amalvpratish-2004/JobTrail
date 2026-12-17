@@ -753,6 +753,23 @@ h2 {
   border-bottom: 0;
 }
 
+@media (hover: hover) {
+  .application-row:not(.skeleton-row):hover {
+    background: #f4f6f5;
+  }
+}
+
+.skeleton-block {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: #e6e9e8;
+}
+
+.application-company-cell .skeleton-block + .skeleton-block {
+  margin-top: 8px;
+}
+
 .application-company-cell {
   min-width: 0;
 }

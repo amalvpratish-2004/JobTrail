@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import EmptyState from '../components/EmptyState';
 import Loader from '../components/Loader';
@@ -6,6 +7,10 @@ import useStats from '../hooks/useStats';
 
 export default function Dashboard() {
   const { data, loading, error, refetch } = useStats();
+
+  useEffect(() => {
+    document.title = 'Overview – JobTrail';
+  }, []);
 
   if (loading) return <Loader label="Loading your dashboard…" />;
 

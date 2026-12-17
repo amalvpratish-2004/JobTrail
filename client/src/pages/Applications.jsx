@@ -6,11 +6,45 @@ import ApplicationForm from '../components/ApplicationForm';
 import ConfirmModal from '../components/ConfirmModal';
 import EmptyState from '../components/EmptyState';
 import Filters from '../components/Filters';
-import Loader from '../components/Loader';
 import Modal from '../components/Modal';
 import Pagination from '../components/Pagination';
 
 const initialFilters = { search: '', status: '', sort: 'createdAt_desc' };
+
+const skeletonCells = [
+  { cell: 'application-company-cell', widths: ['58%', '36%'] },
+  { cell: 'application-status-cell', widths: ['72%'] },
+  { cell: 'application-applied-cell', widths: ['64%'] },
+  { cell: 'application-followup-cell', widths: ['72%'] },
+  { cell: 'application-salary-cell', widths: ['58%'] },
+  { cell: 'application-actions-cell', widths: ['56%'] },
+];
+
+function ApplicationsSkeleton() {
+  return (
+    <div className="application-table" role="status" aria-label="Loading applications">
+      <div className="application-table-header" aria-hidden="true">
+        <div>Company and role</div>
+        <div>Status</div>
+        <div>Applied</div>
+        <div>Follow-up</div>
+        <div>Salary</div>
+        <div>Actions</div>
+      </div>
+      {Array.from({ length: 5 }).map((_, rowIndex) => (
+        <div className="application-row skeleton-row" key={rowIndex} aria-hidden="true">
+          {skeletonCells.map(({ cell, widths }) => (
+            <div className={cell} key={cell}>
+              {widths.map((width) => (
+                <span className="skeleton-block" key={width} style={{ width }} />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Applications() {
   const [filters, setFilters] = useState(initialFilters);
@@ -41,6 +75,10 @@ export default function Applications() {
       if (requestId === loadRequestId.current) setLoading(false);
     }
   }, [filters, page]);
+
+  useEffect(() => {
+    document.title = 'Applications – JobTrail';
+  }, []);
 
   useEffect(() => {
     loadApplications();
@@ -113,7 +151,7 @@ export default function Applications() {
       </div>
 
       {loading ? (
-        <Loader />
+        <ApplicationsSkeleton />
       ) : loadError ? (
         <section className="error-state" role="alert">
           <h2>Couldn’t load your applications</h2>

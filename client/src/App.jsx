@@ -9,6 +9,18 @@ import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import Register from './pages/Register';
 
+const toastOptions = {
+  style: {
+    background: '#ffffff',
+    color: 'var(--color-ink)',
+    border: '1px solid var(--color-border)',
+    borderRadius: '6px',
+    boxShadow: 'none',
+    fontSize: '13px',
+    padding: '10px 14px',
+  },
+};
+
 function RoutedApp() {
   const { pathname } = useLocation();
   const isAuthRoute = pathname === '/login' || pathname === '/register';
@@ -27,7 +39,7 @@ function RoutedApp() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Toaster position="top-right" />
+      <Toaster position="top-right" toastOptions={toastOptions} />
     </div>
   );
 }

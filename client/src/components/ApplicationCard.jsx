@@ -2,8 +2,13 @@ import { useState } from 'react';
 import { updateStatus } from '../api/applicationService';
 import StatusBadge from './StatusBadge';
 
-const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
-const salaryFormatter = new Intl.NumberFormat(undefined, {
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const salaryFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
   maximumFractionDigits: 0,
