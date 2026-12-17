@@ -190,14 +190,21 @@ npm run build --prefix client   # production build of the client
 
 ## Screenshots
 
-> TODO: replace these file names with the screenshots you saved in `docs/screenshots/`.
+**Log in**
 
-| | |
-|---|---|
-| Log in | ![Login](docs\screenshots\code0\client-design\login.png) |
-| Dashboard | ![Dashboard](docs\screenshots\code0\client-design\dashboard.png) |
-| Applications | ![Applications](docs\screenshots\code0\client-design\applications.png) |
-| Add or edit | ![Form](docs\screenshots\code0\client-design\add-application.png) |
+![Log in](docs/screenshots/code0/client-design/login.png)
+
+**Dashboard**
+
+![Dashboard](docs/screenshots/code0/client-design/dashboard.png)
+
+**Applications**
+
+![Applications](docs/screenshots/code0/client-design/applications.png)
+
+**Add application**
+
+![Add application](docs/screenshots/code0/client-design/add-application.png)
 
 Demo video: https://youtu.be/-14mqygRSeg
 
