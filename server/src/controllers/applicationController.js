@@ -8,10 +8,10 @@ const applicationStatuses = ['wishlist', 'applied', 'interview', 'offer', 'rejec
 const sortOptions = {
   createdAt_desc: { createdAt: -1 },
   createdAt_asc: { createdAt: 1 },
-  appliedDate_desc: { appliedDate: -1 },
-  appliedDate_asc: { appliedDate: 1 },
-  company_asc: { company: 1 },
-  company_desc: { company: -1 },
+  appliedDate_desc: { appliedDate: -1, _id: -1 },
+  appliedDate_asc: { appliedDate: 1, _id: 1 },
+  company_asc: { company: 1, _id: 1 },
+  company_desc: { company: -1, _id: -1 },
 };
 
 const notFound = () => new ApiError(404, 'Application not found');
@@ -131,9 +131,32 @@ const getApplication = asyncHandler(async (req, res) => {
 });
 
 const updateApplication = asyncHandler(async (req, res) => {
+  const clearableFields = [
+    'location',
+    'jobUrl',
+    'salary',
+    'appliedDate',
+    'followUpDate',
+    'notes',
+  ];
+  const set = {};
+  const unset = {};
+
+  for (const [field, value] of Object.entries(req.body)) {
+    if (clearableFields.includes(field) && (value === null || value === '')) {
+      unset[field] = 1;
+    } else {
+      set[field] = value;
+    }
+  }
+
+  const update = {};
+  if (Object.keys(set).length > 0) update.$set = set;
+  if (Object.keys(unset).length > 0) update.$unset = unset;
+
   const application = await Application.findOneAndUpdate(
     { _id: req.params.id, user: req.user.id },
-    req.body,
+    update,
     { new: true, runValidators: true },
   );
 

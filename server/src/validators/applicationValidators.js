@@ -51,9 +51,19 @@ const applicationFields = {
 
 const createApplicationSchema = z.object(applicationFields);
 
+const clearableUpdateFields = {
+  location: z.union([applicationFields.location, z.literal(''), z.null()]),
+  jobUrl: z.union([applicationFields.jobUrl, z.null()]),
+  salary: z.union([applicationFields.salary, z.null()]),
+  appliedDate: z.union([applicationFields.appliedDate, z.null()]),
+  followUpDate: z.union([applicationFields.followUpDate, z.null()]),
+  notes: z.union([applicationFields.notes, z.literal(''), z.null()]),
+};
+
 const updateApplicationSchema = z
   .object({
     ...applicationFields,
+    ...clearableUpdateFields,
     company: applicationFields.company.optional(),
     role: applicationFields.role.optional(),
   })
